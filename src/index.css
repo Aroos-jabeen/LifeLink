@@ -1,0 +1,50 @@
+:root {
+  --ll-red: #A32D2D;
+}
+body {
+  font-family: 'Poppins', sans-serif;
+  background: #f6f6f7;
+  color: #333;
+}
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+.app-content {
+  flex: 1;
+}
+.btn-ll {
+  background: var(--ll-red);
+  color: #fff;
+  border-radius: 10px;
+}
+.btn-ll:hover { background: #8a2424; color: #fff; }
+.request-contact-btn {
+  color: #A32D2D;
+  border-color: #A32D2D;
+}
+.request-contact-btn:hover,
+.request-contact-btn:focus-visible {
+  background-color: #A32D2D;
+  border-color: #A32D2D;
+  color: #fff;
+}
+.become-donor-btn {
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+.become-donor-btn:active {
+  transform: scale(0.96);
+  box-shadow: 0 0 0 0.2rem rgba(163, 45, 45, 0.2);
+}
+.nav-link-ll {
+  color: #333;
+  text-decoration: none;
+}
+.nav-link-ll:hover {
+  color: #A32D2D;
+}
+.nav-link-ll.active {
+  color: #A32D2D;
+  font-weight: 600;
+}
