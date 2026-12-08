@@ -16,8 +16,10 @@ function HomePage() {
           <p className="text-muted mb-4">
             Verified student donors, connected by the Blood Society.
           </p>
-          <Link to="/search" className="btn text-white btn-lg me-2" style={{backgroundColor:"#A32D2D"}}>Find a Donor</Link>
-          <Link to="/Register" className="btn btn-lg request-contact-btn become-donor-btn">Become a Donor</Link>
+          <div className="d-flex flex-column flex-sm-row align-items-center justify-content-center gap-2">
+            <Link to="/search" className="btn text-white btn-lg" style={{backgroundColor:"#A32D2D"}}>Find a Donor</Link>
+            <Link to="/Register" className="btn btn-lg request-contact-btn become-donor-btn">Become a Donor</Link>
+          </div>
         </div>
       </section>
       <section className="py-4 text-white" style={{ background: '#A32D2D' }}>
