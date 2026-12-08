@@ -1,14 +1,14 @@
 import { Link } from 'react-router-dom'
 const steps = [
-  { title: '1. Register', text: 'Create a donor or requester account.' },
-  { title: '2. Request', text: 'Post blood group, hospital and urgency.' },
-  { title: '3. Get connected', text: 'Admin verifies and links you to a donor.' },
+  { title: '1. Register', text: 'Create a donor or requester account.',icon: 'bi bi-person-plus' },
+  { title: '2. Request', text: 'Post blood group, hospital and urgency.',icon: 'bi bi-file-earmark-medical' },
+  { title: '3. Get connected', text: 'Admin verifies and links you to a donor.',icon: 'bi bi-people' },
 ]
 
 function HomePage() {
   return (
     <>
-      <section className="bg-white text-center py-5">
+      <section className="hero text-center py-5">
         <div className="container py-4">
           <h1 className="display-5 fw-bold mb-3">
             Find a blood donor, when every minute counts
@@ -44,8 +44,14 @@ function HomePage() {
     <div className="row g-4">
       {steps.map((s) => (
         <div className="col-md-4" key={s.title}>
-          <div className="card h-100 border-0 shadow-sm rounded-4">
+          <div className="card h-100 border-0 shadow-sm rounded-4 hover-lift">
             <div className="card-body p-4">
+              <div
+  className="d-flex align-items-center justify-content-center rounded-circle mb-3"
+  style={{ width: 52, height: 52, background: '#fbe0e0', color: '#A32D2D' }}
+>
+  <i className={`bi ${s.icon} fs-4`}></i>
+</div>
               <h5 className="fw-bold">{s.title}</h5>
               <p className="text-muted mb-0">{s.text}</p>
             </div>

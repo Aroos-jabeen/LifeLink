@@ -5,49 +5,65 @@ const bloodGroups = ['A+', 'A-', 'B+', 'B-', 'O+', 'O-', 'AB+', 'AB-']
 function Register() {
   const [role, setRole] = useState('donor')
   const [name, setName] = useState('')
+  const [email, setEmail] = useState('')       
+  const [password, setPassword] = useState('') 
   const [bloodGroup, setBloodGroup] = useState('')
   const [city, setCity] = useState('')
   const [phone, setPhone] = useState('')
   const [error, setError] = useState('')
+  const [success, setSuccess] = useState('')
   const navigate = useNavigate()
+
   const handlePhone = (e) => {
-  let digits = e.target.value.replace(/\D/g, '')
-  digits = digits.slice(0, 11)
+    let digits = e.target.value.replace(/\D/g, '')
+    digits = digits.slice(0, 11)
 
-  if (digits.length > 4) {
-    digits = digits.slice(0, 4) + '-' + digits.slice(4)
+    if (digits.length > 4) {
+      digits = digits.slice(0, 4) + '-' + digits.slice(4)
+    }
+
+    setPhone(digits)
   }
 
-  setPhone(digits)
-}
   const handleSubmit = (e) => {
-  e.preventDefault()
+    e.preventDefault()
 
-  if (name === '') {
-    setError('Please enter your full name')
-    return
-  }
-  if (bloodGroup === '') {
-    setError('Please select your blood group')
-    return
-  }
-  if (city === '') {
-    setError('Please enter your city')
-    return
-  }
-  if (phone.length !== 12) {
-    setError('Enter a valid phone number (0300-1234567)')
-    return
-  }
-  if(phone.startsWith('03')===false){
-    setError('Phone number should start with 03')
-    return
-  }
+    if (name === '') {
+      setError('Please enter your full name')
+      return
+    }
+    if (!email.includes('@')) {
+      setError('Please enter a valid email')
+      return
+    }
+    if (password.length < 6) {
+      setError('Password must be at least 6 characters')
+      return
+    }
+    if (bloodGroup === '') {
+      setError('Please select your blood group')
+      return
+    }
+    if (city === '') {
+      setError('Please enter your city')
+      return
+    }
+    if (phone.length !== 12) {
+      setError('Enter a valid phone number (0300-1234567)')
+      return
+    }
+    if (phone.startsWith('03') === false) {
+      setError('Phone number should start with 03')
+      return
+    }
 
-  setError('')
-  console.log('Register ok', { role, name, bloodGroup, city, phone })
+    setError('')
+setSuccess('Account created successfully! Redirecting to login...')
+
+setTimeout(() => {
   navigate('/loginPage')
-}
+}, 2000)
+  }
 
   return (
     <div className="container py-5">
@@ -59,8 +75,8 @@ function Register() {
             <div className="mb-3">
               <button
                 type="button"
-                className={role === 'donor' ? 'btn text-white me-2 '  : 'btn me-3'}
-                style={role==='donor' ? {backgroundColor:"#A32D2D"}:{borderColor:"#A32D2D", color:"#A32D2D"}}
+                className={role === 'donor' ? 'btn text-white me-2 ' : 'btn me-3'}
+                style={role === 'donor' ? { backgroundColor: '#A32D2D' } : { borderColor: '#A32D2D', color: '#A32D2D' }}
                 onClick={() => setRole('donor')}
               >
                 Donor
@@ -68,7 +84,7 @@ function Register() {
               <button
                 type="button"
                 className={role === 'requester' ? 'btn text-white' : 'btn me-3'}
-                 style={role==='requester' ? {backgroundColor:"#A32D2D"}:{borderColor:"#A32D2D" , color:"#A32D2D"}}
+                style={role === 'requester' ? { backgroundColor: '#A32D2D' } : { borderColor: '#A32D2D', color: '#A32D2D' }}
                 onClick={() => setRole('requester')}
               >
                 Requester
@@ -78,9 +94,32 @@ function Register() {
             <form onSubmit={handleSubmit}>
               <div className="mb-3">
                 <label className="form-label">Full name</label>
-                <input type="text" className="form-control"
-                   value={name}
-                   onChange={(e)=>setName(e.target.value)}
+                <input
+                  type="text"
+                  className="form-control"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                />
+              </div>
+
+              <div className="mb-3">
+                <label className="form-label">Email</label>
+                <input
+                  type="email"
+                  className="form-control"
+                  placeholder="abc@gmail.com"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                />
+              </div>
+
+              <div className="mb-3">
+                <label className="form-label">Password</label>
+                <input
+                  type="password"
+                  className="form-control"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
                 />
               </div>
 
@@ -93,25 +132,36 @@ function Register() {
                   ))}
                 </select>
               </div>
-               <div className="mb-3">
+
+              <div className="mb-3">
                 <label className="form-label">City</label>
-                <input type="text" className="form-control"
-                   value={city}
-                   onChange={(e)=>setCity(e.target.value)}
+                <input
+                  type="text"
+                  className="form-control"
+                  value={city}
+                  onChange={(e) => setCity(e.target.value)}
                 />
               </div>
+
               <div className="mb-3">
                 <label className="form-label">Phone</label>
-                <input type="tel" placeholder='0300-1234567' 
-                maxLength={12} minLength={12}
-                className="form-control"
-                   value={phone}
-                   onChange={handlePhone}
+                <input
+                  type="tel"
+                  placeholder="0300-1234567"
+                  maxLength={12}
+                  minLength={12}
+                  className="form-control"
+                  value={phone}
+                  onChange={handlePhone}
                 />
               </div>
-                  {error && <p className="text-danger small">{error}</p>}
 
-              <button type="submit" className="btn text-white w-100" style={{backgroundColor:"#A32D2D"}}>Create account</button>
+              {error && <p className="text-danger small">{error}</p>}
+              {success && <div className="alert alert-success py-2">{success}</div>}
+
+              <button type="submit" className="btn text-white w-100" style={{ backgroundColor: '#A32D2D' }}>
+                Create account
+              </button>
             </form>
           </div>
         </div>

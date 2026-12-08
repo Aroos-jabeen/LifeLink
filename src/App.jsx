@@ -9,6 +9,7 @@ import SearchDonor from "./pages/SearchDonor"
 import DonorDashboard from "./pages/DonorDashboard"
 import AdminDashboard from "./pages/AdminDashboard"
 import RequesterDashboard from "./pages/RequesterDashboard"
+import NotFound from "./pages/NotFound"
 
 function App(){
   return (
@@ -24,6 +25,7 @@ function App(){
         <Route path="/donor" element={<DonorDashboard/>}/>
         <Route path="/admin" element={<AdminDashboard/>}/>
         <Route path="/requester" element={<RequesterDashboard/>}/>
+        <Route path="*" element={<NotFound />} />
       </Routes>
     </main>
     <Footer/>

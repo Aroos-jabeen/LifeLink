@@ -48,3 +48,14 @@ body {
   color: #A32D2D;
   font-weight: 600;
 }
+.hero {
+  background: linear-gradient(180deg, #fdf0f0 0%, #ffffff 100%);
+}
+
+.hover-lift {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.hover-lift:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 24px rgba(163, 45, 45, 0.15) !important;
+}

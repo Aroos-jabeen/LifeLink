@@ -12,6 +12,7 @@ const bloodGroups = ['A+', 'A-', 'B+', 'B-', 'O+', 'O-', 'AB+', 'AB-'] // NAYA
 function SearchDonors() {
   const [selectedGroup, setSelectedGroup] = useState('')
   const [city, setCity] = useState('')
+  const [selectedDonor, setSelectedDonor] = useState(null)
 
   const filteredDonors = donors.filter((d) => {
     const groupMatch = selectedGroup === '' || d.group === selectedGroup
@@ -69,7 +70,10 @@ function SearchDonors() {
                 <span className={d.available ? 'badge bg-success mb-3' : 'badge bg-warning text-dark mb-3'}>
                   {d.available ? 'Available' : 'Busy'}
                 </span>
-                <button type="button" className="btn request-contact-btn w-100">
+                <button type="button"
+                 className="btn request-contact-btn w-100"
+                 onClick={() => setSelectedDonor(d)}
+                 >
                   Request contact
                 </button>
               </div>
@@ -77,6 +81,31 @@ function SearchDonors() {
           </div>
         ))}
       </div>
+      {selectedDonor && (
+  <div
+    className="modal d-block"
+    style={{ background: 'rgba(0,0,0,0.5)' }}
+  >
+    <div className="modal-dialog modal-dialog-centered">
+      <div className="modal-content rounded-4 border-0">
+        <div className="modal-body text-center p-4">
+          <h5 className="fw-bold mb-2">Request sent!</h5>
+          <p className="text-muted">
+            Your request has been sent to {selectedDonor.name} ({selectedDonor.group}, {selectedDonor.city}).
+            The Blood Society will connect you shortly.
+          </p>
+          <button
+            className="btn text-white"
+            style={{ backgroundColor: '#A32D2D' }}
+            onClick={() => setSelectedDonor(null)}
+          >
+            OK
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+)}
     </div>
   )
 }

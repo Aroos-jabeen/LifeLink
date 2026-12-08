@@ -12,6 +12,7 @@ function RequestBlood() {
   const [urgency, setUrgency] = useState('Normal')
   const [phone, setPhone] = useState('')
   const [error, setError] = useState('')
+  const [success, setSuccess] = useState('')
   const navigate=useNavigate();
 
   const handlePhoneChange = (e) => {
@@ -64,7 +65,10 @@ function RequestBlood() {
       return
     }
     setError('')
-    navigate('/requester')
+    setSuccess('Request submitted successfully! Redirecting...')
+    setTimeout(() => {
+  navigate('/RequesterDashboard')
+}, 2000)
   }
 
   return (
@@ -146,6 +150,7 @@ function RequestBlood() {
                 />
               </div>
               {error && <p className="text-danger small">{error}</p>}
+              {success && <div className="alert alert-success py-2">{success}</div>}
               <button type="submit" className="btn text-white w-100" style={{ backgroundColor: '#A32D2D' }}>Submit request</button>
             </form>
           </div>

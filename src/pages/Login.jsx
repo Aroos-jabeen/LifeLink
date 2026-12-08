@@ -14,6 +14,19 @@ function Login() {
   setError('')
   console.log("Login OK!",Password,email)
   navigate('/donor')
+
+  //temporary admin email and password check
+  if(Password==='admin' && email ==='admin@gmail.com'){
+    navigate('/admin')
+  }
+  //temporary donor email and password check
+  if(Password==='donor' && email ==='donor@gmail.com'){
+    navigate('/donor')
+  }
+  //temporary requester email and password check
+  if(Password==='requester' && email ==='requester@gmail.com'){
+    navigate('/requester')
+  }
  }
  
   return (
