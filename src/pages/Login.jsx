@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 function Login() {
   const [Password,setPassWord] = useState('');
   const [email,setEmail]=useState('');
@@ -59,6 +59,7 @@ function Login() {
               </div>
 
               <button type="submit" className="btn text-white w-100" style={{backgroundColor:"#A32D2D"}}>Login</button>
+              <p className="text-center small mt-3 mb-0">Don't have an account? <Link to="/Register" style={{ color: '#A32D2D' }}>Register</Link></p>
             </form>
           </div>
         </div>

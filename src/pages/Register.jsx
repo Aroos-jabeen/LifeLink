@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 const bloodGroups = ['A+', 'A-', 'B+', 'B-', 'O+', 'O-', 'AB+', 'AB-']
 
 function Register() {
@@ -25,7 +25,7 @@ function Register() {
     setPhone(digits)
   }
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
 
     if (name === '') {
@@ -57,12 +57,27 @@ function Register() {
       return
     }
 
-    setError('')
-setSuccess('Account created successfully! Redirecting to login...')
+    try {
+      const response = await fetch('http://localhost:5000/api/auth/register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ role, name, email, password, bloodGroup, city, phone }),
+      })
+      const data = await response.json()
 
-setTimeout(() => {
-  navigate('/loginPage')
-}, 2000)
+      if (!response.ok) {
+        setError(data.message)
+        return
+      }
+
+      setError('')
+      setSuccess('Account created successfully! Redirecting to login...')
+      setTimeout(() => {
+        navigate('/LoginPage')
+      }, 1500)
+    } catch {
+      setError('Cannot connect to server. Is the backend running?')
+    }
   }
 
   return (
@@ -162,6 +177,7 @@ setTimeout(() => {
               <button type="submit" className="btn text-white w-100" style={{ backgroundColor: '#A32D2D' }}>
                 Create account
               </button>
+              <p className="text-center small mt-3 mb-0">Already registered? <Link to="/LoginPage" style={{ color: '#A32D2D' }}>Login</Link></p>
             </form>
           </div>
         </div>

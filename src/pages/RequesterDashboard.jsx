@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom'
+
 const requests = [
   { id: 1, group: 'O-', hospital: 'Services Hospital', urgency: 'Critical', status: 'Pending' },
   { id: 2, group: 'A+', hospital: 'Jinnah Hospital', urgency: 'Urgent', status: 'Verified' },
@@ -7,7 +9,12 @@ const requests = [
 function RequesterDashboard() {
   return (
     <div className="container py-5">
-      <h2 className="fw-bold mb-4">My requests</h2>
+      <div className="d-flex justify-content-between align-items-center mb-4">
+        <h2 className="fw-bold mb-0">My requests</h2>
+        <Link to="/request" className="btn text-white" style={{ backgroundColor: '#A32D2D' }}>
+          + New request
+        </Link>
+      </div>
 
       {requests.length === 0 && (
         <p className="text-muted">You have no requests yet.</p>
