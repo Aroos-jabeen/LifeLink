@@ -67,8 +67,8 @@ function RequestBlood() {
     setError('')
     setSuccess('Request submitted successfully! Redirecting...')
     setTimeout(() => {
-  navigate('/RequesterDashboard')
-}, 2000)
+      navigate('/requester')
+    }, 2000)
   }
 
   return (
